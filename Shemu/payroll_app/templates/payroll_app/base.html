@@ -1,1 +1,37 @@
 {% load static %}
+<html>
+  <head>
+    <title>Shemu</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/custom.css' %}">
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  </head>
+
+
+<body class="main-content">
+ 
+  <header>
+    <h2>Shemu</h2>
+    <hr>
+    <nav>
+      <a href="{% url 'employees' %}"><button type="button" class="btn btn-secondary">Employees</button></a>
+      <a href=""><button type="button" class="btn btn-secondary">Payslips</button></a>  
+    </nav>
+    <hr>
+  </header>
+ 
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+ 
+  <footer>
+  <hr>
+  <p>© 2026</p>
+  </footer>
+
+</body>
+</html>
+
+</html>

@@ -1,0 +1,40 @@
+{% extends 'payroll_app/base.html' %}
+
+{% block content %}
+<h2>Employees</h2>
+<a href="{% url 'create_employee' %}"><button class="btn btn-success">+ New Employee</button></a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID Number</th>
+            <th>Rate</th>
+            <th>Allowance</th>
+            <th>Overtime</th>
+            <th>Options</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.id_number }}</td>
+            <td>{{ employee.rate }}</td>
+            <td>{{ employee.allowance }}</td>
+            <td>{{ employee.overtime_pay }}</td>
+            <td>
+                <a href="{% url 'update_employee' employee.pk %}"><button class="btn btn-primary btn-sm">Update</button></a>
+                <a href="{% url 'delete_employee' employee.pk %}"><button class="btn btn-danger btn-sm">Delete</button></a>
+                <br>
+                <form method="POST" action="{% url 'add_overtime' employee.pk %}">
+                    {% csrf_token %}
+                    <input type="number" name="overtime_hours" placeholder="Overtime Hours">
+                    <button type="submit" class="btn btn-success btn-sm">Add Overtime</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

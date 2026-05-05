@@ -91,7 +91,7 @@ class Payslip(models.Model):
         return (
             f'pk: {self.pk},'
             f'Employee: {self.id_number.name},'
-            f'Period: {self.month} {self.date__range},'
+            f'Period: {self.month} {self.date_range},'
             f'{self.year},'
             f'Cycle: {self.pay_cycle},'
             f'Total Pay: {self.total_pay}'

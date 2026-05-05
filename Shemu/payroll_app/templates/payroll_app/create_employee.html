@@ -1,0 +1,26 @@
+{% extends 'payroll_app/base.html' %}
+
+{% block content %}
+<h2>Create Employee</h2>
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>ID Number</label>
+        <input type="text" name="id_number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Rate</label>
+        <input type="number" name="rate" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Allowance</label>
+        <input type="number" name="allowance" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success">Create</button>
+    <a href="{% url 'employees' %}"><button type="button" class="btn btn-secondary">Cancel</button></a>
+</form>
+{% endblock %}
